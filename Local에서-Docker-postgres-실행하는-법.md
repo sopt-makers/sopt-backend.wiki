@@ -35,26 +35,53 @@ spring:
     password: 1234
     driver-class-name: org.postgresql.Driver
 
-
   jpa:
     hibernate:
-      ddl-auto: validate # 테스트 상황에 맞추어 변경
+      ddl-auto: create # 이후는 validate,none 등 상황에 맞게 변경
     properties:
       hibernate:
         show_sql: true
         database: postgresql
         format_sql: true
-      defer-datasource-initialization: true #해당 설정을 하게 되면 database/create.sql 데이터를 시작할때 자동으로 insert 해줌
+      defer-datasource-initialization: true #해당 설정을 하게 되면 data.sql 데이터를 시작할때 자동으로 insert 해줌
       sql:
         init:
         mode: always
   level:
     org.hibernate.SQL: debug
     org.hibernate.type: trace
+
+    security:
+      user:
+        password: "1"
+
+logging:
+  level:
+    root: error
+    org.springframework.web: debug
+    org.hibernate: debug
+    org.hibernate.type.descriptor.sql: trace
+
+cloud:
+  aws:
+    s3:
+      bucket: sopt-makers
+    credentials:
+      access-key: {{access-key}}
+      secret-key: {{secret-key}}
+    region:
+      static: ap-northeast-2
+      auto: false
+    stack:
+      auto: false
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
 ```
 
-- [sql 쿼리](https://github.com/sopt-makers/app-server/blob/main/src/main/resources/database/create.sql)
-- DB 스키마 구조도 
+- [sql 쿼리](https://github.com/sopt-makers/app-server/blob/main/src/main/resources/database/create.sql) 
 
 # 3) applicationactive profile 설정
 
