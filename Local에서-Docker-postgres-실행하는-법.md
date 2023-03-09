@@ -83,7 +83,7 @@ cloud:
 
 - [sql 쿼리](https://github.com/sopt-makers/app-server/blob/main/src/main/resources/database/create.sql) 
 
-# 3) applicationactive profile 설정
+# 3) application active profile 설정
 
 
 실행 시 active profile을 local로 설정하고 실행하면 local docker db와 연결됩니다.
